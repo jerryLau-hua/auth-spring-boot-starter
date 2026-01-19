@@ -1,0 +1,104 @@
+{
+  "properties": [
+    {
+      "name": "auth.enabled",
+      "type": "java.lang.Boolean",
+      "description": "是否启用认证模块",
+      "defaultValue": true
+    },
+    {
+      "name": "auth.jwt-secret",
+      "type": "java.lang.String",
+      "description": "JWT 密钥（至少 256 位）。生产环境必须配置，不能使用默认值"
+    },
+    {
+      "name": "auth.jwt-expiration",
+      "type": "java.lang.Long",
+      "description": "JWT Token 过期时间（毫秒）",
+      "defaultValue": 604800000
+    },
+    {
+      "name": "auth.token-header",
+      "type": "java.lang.String",
+      "description": "Token Header 名称",
+      "defaultValue": "Authorization"
+    },
+    {
+      "name": "auth.token-prefix",
+      "type": "java.lang.String",
+      "description": "Token 前缀。如 'Bearer ' 表示 Header 格式为 'Bearer <token>'",
+      "defaultValue": "Bearer "
+    },
+    {
+      "name": "auth.detailed-error-message",
+      "type": "java.lang.Boolean",
+      "description": "是否在 Token 校验失败时返回详细错误信息。生产环境建议设置为 false",
+      "defaultValue": true
+    },
+    {
+      "name": "auth.intercept-paths",
+      "type": "java.util.List<java.lang.String>",
+      "description": "需要拦截的路径列表（需要认证）"
+    },
+    {
+      "name": "auth.exclude-paths",
+      "type": "java.util.List<java.lang.String>",
+      "description": "排除的路径列表（不需要认证）"
+    },
+    {
+      "name": "auth.permission-enabled",
+      "type": "java.lang.Boolean",
+      "description": "是否启用权限检查。启用后需要实现 UserRoleProvider 接口",
+      "defaultValue": false
+    },
+    {
+      "name": "auth.user-cache-enabled",
+      "type": "java.lang.Boolean",
+      "description": "是否启用用户信息缓存。启用后需要实现 UserInfoProvider 接口",
+      "defaultValue": false
+    },
+    {
+      "name": "auth.login-log-enabled",
+      "type": "java.lang.Boolean",
+      "description": "是否启用登录日志",
+      "defaultValue": false
+    }
+  ],
+  "hints": [
+    {
+      "name": "auth.jwt-secret",
+      "values": [
+        {
+          "value": "${JWT_SECRET:}",
+          "description": "从环境变量读取 JWT 密钥"
+        }
+      ]
+    },
+    {
+      "name": "auth.intercept-paths",
+      "values": [
+        {
+          "value": "/**",
+          "description": "拦截所有路径"
+        },
+        {
+          "value": "/api/**",
+          "description": "拦截所有 /api 开头的路径"
+        }
+      ]
+    },
+    {
+      "name": "auth.exclude-paths",
+      "values": [
+        {
+          "value": "/auth/**",
+          "description": "排除所有 /auth 开头的路径"
+        },
+        {
+          "value": "/public/**",
+          "description": "排除所有 /public 开头的路径"
+        }
+      ]
+    }
+  ]
+}

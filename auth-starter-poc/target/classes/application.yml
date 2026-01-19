@@ -1,0 +1,39 @@
+server:
+  port: 9090
+
+spring:
+  application:
+    name: auth-starter-poc
+
+# Auth Starter 配置
+auth:
+  enabled: true
+  jwt-secret: auth-starter-poc-secret-key-for-testing-256-bits-minimum-length
+  jwt-expiration: 3600000  # 1小时
+  
+  # 拦截路径
+  intercept-paths:
+    - /api/**
+  
+  # 排除路径
+  exclude-paths:
+    - /api/auth/**
+    - /api/public/**
+  
+  # Token 配置
+  token-header: Authorization
+  token-prefix: "Bearer "
+  detailed-error-message: true  # 开发环境显示详细错误
+  
+  # 扩展功能
+  permission-enabled: true   # 启用权限检查
+  user-cache-enabled: true   # 启用用户缓存
+  login-log-enabled: true    # 启用登录日志
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.example.poc: DEBUG
+    com.jerry.auth: INFO
+    org.springframework.boot.autoconfigure: INFO
